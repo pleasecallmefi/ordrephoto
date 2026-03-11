@@ -5,6 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Groupes Photos — Mariage 15 juillet 2026</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    const firebaseConfig = {
+      apiKey: "AIzaSyD54nqeOdSHknYuOW-IZ0xR3VxdQjFXd6E",
+      authDomain: "mariage-150726.firebaseapp.com",
+      databaseURL: "https://mariage-150726-default-rtdb.firebaseio.com",
+      projectId: "mariage-150726",
+      storageBucket: "mariage-150726.firebasestorage.app",
+      messagingSenderId: "307018647731",
+      appId: "1:307018647731:web:0e16f64896fb752b4d48c6"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const groupsRef = ref(db, 'photos/groups');
+
+    // Expose to global scope for non-module JS
+    window._fbSet = (data) => set(groupsRef, data);
+    window._fbListen = (cb) => onValue(groupsRef, snap => cb(snap.val()));
+  </script>
   <style>
     :root {
       --cream: #faf6f0;
@@ -283,11 +303,10 @@
 ═══════════════════════════════════════════════════════ */
 const ADMIN_PWD = "280623";
 const WP_PWD    = "150726";
-const LS_KEY    = "wedding-photos-v1";
-
 /* Roles: guest | weddingPlanner | admin */
 let role = null;
-let proRole = 'weddingPlanner'; // currently selected pro tab
+let proRole = 'weddingPlanner';
+let _fbReady = false;
 
 function togglePro() {
   const panel = document.getElementById('pro-panel');
@@ -312,15 +331,8 @@ const COLORS = ["#c4755a","#5b9ec9","#3a9d5d","#9b59b6","#e6a020","#d45c9b","#b8
 
 function colorFor(i) { return COLORS[i % COLORS.length]; }
 
-function load() {
-  try {
-    const s = localStorage.getItem(LS_KEY);
-    if (s) groups = JSON.parse(s);
-  } catch(e) { groups = []; }
-}
-
 function save() {
-  localStorage.setItem(LS_KEY, JSON.stringify(groups));
+  if (window._fbSet) window._fbSet(groups);
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -357,9 +369,10 @@ function logout() {
    INIT
 ═══════════════════════════════════════════════════════ */
 function startApp() {
-  load();
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').classList.add('visible');
+  // Show loading indicator
+  document.getElementById('app').style.opacity = '0.6';
 
   // Badge
   const badges = { guest:'👁 Invité', weddingPlanner:'💼 Wedding Planner', admin:'🔐 Admin' };
@@ -387,13 +400,32 @@ function startApp() {
       document.getElementById('live-section').style.display = 'block';
       document.getElementById('admin-groups-list').style.display = 'none';
       document.getElementById('admin-empty').style.display = 'none';
-      renderLive();
     } else {
       document.getElementById('wp-tabs-wrap').style.display = 'none';
       document.getElementById('admin-toolbar').style.display = 'flex';
       document.getElementById('live-section').style.display = 'none';
-      renderAdminView();
     }
+  }
+
+  // Firebase realtime listener — fires immediately + on every change
+  if (window._fbListen) {
+    window._fbListen((data) => {
+      groups = Array.isArray(data) ? data : (data ? Object.values(data) : []);
+      document.getElementById('app').style.opacity = '1';
+      renderAll();
+    });
+  } else {
+    // Firebase not yet loaded, retry
+    const wait = setInterval(() => {
+      if (window._fbListen) {
+        clearInterval(wait);
+        window._fbListen((data) => {
+          groups = Array.isArray(data) ? data : (data ? Object.values(data) : []);
+          document.getElementById('app').style.opacity = '1';
+          renderAll();
+        });
+      }
+    }, 100);
   }
 }
 
