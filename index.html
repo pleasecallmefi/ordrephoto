@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Groupes Photos — Mariage 15 juillet 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --parchment: #f2ebe0;
+      --gold: #b8975a;
+      --gold-light: #d4b87a;
+      --gold-dark: #8a6f3a;
+      --ink: #2a1f12;
+      --ink-mid: #5a4535;
+      --ink-light: #9a8070;
+      --rose: #c4755a;
+      --rose-light: #e8c4b0;
+      --green: #3a9d5d;
+      --green-light: #e8f5e9;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--cream); font-family: 'Jost', sans-serif; color: var(--ink); min-height: 100vh; }
+
+    /* ── Login ── */
+    #login-screen { position:fixed; inset:0; background:linear-gradient(160deg,#2a1f12,#4a3020,#1a1008); display:flex; align-items:center; justify-content:center; z-index:5000; padding:1rem; }
+    .login-box { text-align:center; padding:2.5rem 2rem; width:360px; background:rgba(250,246,240,0.05); border:1px solid rgba(212,184,122,0.2); border-radius:2rem; backdrop-filter:blur(12px); animation:fadeUp 0.4s ease; }
+    .login-monogram { font-family:'Cormorant Garamond',serif; font-size:3rem; color:var(--gold-light); line-height:1; margin-bottom:0.4rem; font-style:italic; }
+    .login-title { font-family:'Cormorant Garamond',serif; color:#faf6f0; font-size:1.5rem; font-weight:300; margin-bottom:0.2rem; }
+    .login-sub { color:rgba(212,184,122,0.6); font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.8rem; }
+    /* Big guest button */
+    .login-guest-btn { width:100%; padding:1rem; background:linear-gradient(135deg,var(--rose),#a85840); border:none; border-radius:0.9rem; color:white; font-family:'Jost',sans-serif; font-size:1rem; font-weight:600; cursor:pointer; letter-spacing:0.03em; margin-bottom:0.5rem; transition:opacity 0.2s; }
+    .login-guest-btn:hover { opacity:0.92; }
+    .login-guest-sub { font-size:0.7rem; color:rgba(212,184,122,0.45); margin-bottom:1.5rem; }
+    /* Divider */
+    .login-divider { display:flex; align-items:center; gap:0.7rem; margin-bottom:1.2rem; }
+    .login-divider span { font-size:0.68rem; color:rgba(212,184,122,0.35); letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap; }
+    .login-divider::before, .login-divider::after { content:''; flex:1; height:1px; background:rgba(212,184,122,0.15); }
+    /* Pro access (collapsed by default) */
+    .pro-toggle { font-size:0.72rem; color:rgba(212,184,122,0.4); cursor:pointer; background:none; border:none; font-family:'Jost',sans-serif; letter-spacing:0.04em; display:block; width:100%; text-align:center; padding:0.3rem; transition:color 0.2s; }
+    .pro-toggle:hover { color:rgba(212,184,122,0.7); }
+    .pro-panel { display:none; margin-top:0.9rem; animation:fadeUp 0.2s ease; }
+    .pro-panel.open { display:block; }
+    .pro-tabs { display:flex; gap:0.35rem; margin-bottom:0.8rem; background:rgba(255,255,255,0.05); padding:0.3rem; border-radius:0.7rem; }
+    .pro-tab { flex:1; padding:0.38rem; border:none; background:transparent; color:rgba(250,246,240,0.4); font-family:'Jost',sans-serif; font-size:0.72rem; cursor:pointer; border-radius:0.5rem; transition:all 0.2s; }
+    .pro-tab.active { background:rgba(212,184,122,0.18); color:var(--gold-light); font-weight:500; }
+    .login-input { width:100%; padding:0.7rem 1rem; background:rgba(255,255,255,0.08); border:1.5px solid rgba(212,184,122,0.2); border-radius:0.7rem; color:white; font-family:'Jost',sans-serif; font-size:0.95rem; text-align:center; letter-spacing:0.2em; outline:none; margin-bottom:0.5rem; transition:border-color 0.2s; }
+    .login-input:focus { border-color:rgba(212,184,122,0.5); }
+    .login-input.err { border-color:#e07070; animation:shake 0.4s ease; }
+    .login-err { color:#e07070; font-size:0.75rem; margin-bottom:0.5rem; display:none; }
+    .login-btn { width:100%; padding:0.72rem; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); border:none; border-radius:0.7rem; color:white; font-family:'Jost',sans-serif; font-size:0.88rem; font-weight:500; cursor:pointer; letter-spacing:0.04em; transition:opacity 0.2s; }
+    .login-btn:hover { opacity:0.9; }
+
+    /* ── App ── */
+    #app { display:none; min-height:100vh; flex-direction:column; }
+    #app.visible { display:flex; }
+
+    /* ── Header ── */
+    .header { background:linear-gradient(135deg,#2a1f12,#4a3020,#3a2518); padding:1.2rem 1.5rem; display:flex; align-items:center; gap:1rem; position:sticky; top:0; z-index:100; border-bottom:1px solid rgba(212,184,122,0.15); }
+    .header-left { flex:1; }
+    .header-title { font-family:'Cormorant Garamond',serif; color:var(--gold-light); font-size:1.4rem; font-style:italic; font-weight:300; }
+    .header-sub { font-size:0.7rem; color:rgba(212,184,122,0.5); letter-spacing:0.1em; text-transform:uppercase; margin-top:0.1rem; }
+    .header-badge { background:rgba(212,184,122,0.12); border:1px solid rgba(212,184,122,0.25); border-radius:2rem; padding:0.22rem 0.75rem; font-size:0.7rem; color:var(--gold-light); }
+    .header-btn { padding:0.38rem 0.9rem; border-radius:0.6rem; font-family:'Jost',sans-serif; font-size:0.78rem; cursor:pointer; font-weight:500; transition:all 0.2s; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:white; border:none; }
+    .btn-ghost { background:transparent; color:rgba(250,246,240,0.4); border:1px solid rgba(255,255,255,0.1); font-size:0.7rem; }
+
+    /* ── Views ── */
+    #view-guest, #view-admin { display:none; padding:1.5rem; max-width:800px; margin:0 auto; width:100%; }
+    #view-guest.active, #view-admin.active { display:block; }
+
+    /* ── View tabs (WP) ── */
+    .view-tabs { display:flex; gap:0.4rem; margin-bottom:1.5rem; background:white; padding:0.35rem; border-radius:0.9rem; border:1.5px solid #f0e4dc; width:fit-content; }
+    .view-tab { padding:0.45rem 1.1rem; border-radius:0.65rem; border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:0.83rem; font-weight:400; transition:all 0.2s; background:transparent; color:var(--ink-light); }
+    .view-tab.active { background:linear-gradient(135deg,var(--rose),#a85840); color:white; font-weight:500; }
+
+    /* ── Progress bar (WP live view) ── */
+    .progress-section { background:white; border-radius:1.2rem; padding:1.2rem 1.4rem; border:1.5px solid #f0e4dc; margin-bottom:1.5rem; }
+    .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; }
+    .progress-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--ink); }
+    .progress-count { font-size:0.8rem; color:var(--ink-light); }
+    .progress-bar-wrap { background:#f5ece6; border-radius:2rem; height:8px; overflow:hidden; margin-bottom:0.6rem; }
+    .progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--rose),var(--gold)); border-radius:2rem; transition:width 0.5s ease; }
+    .progress-chips { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .prog-chip { font-size:0.72rem; padding:0.2rem 0.6rem; border-radius:2rem; font-weight:500; }
+    .prog-chip.done { background:var(--green-light); color:var(--green); }
+    .prog-chip.current { background:#fef3e2; color:#c47c2a; }
+    .prog-chip.pending { background:#f5f5f5; color:var(--ink-light); }
+
+    /* ── Search bar (guest) ── */
+    .search-section { background:white; border-radius:1.2rem; padding:1.2rem 1.4rem; border:1.5px solid #f0e4dc; margin-bottom:1.5rem; }
+    .search-title { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--ink); margin-bottom:0.8rem; }
+    .search-input-wrap { display:flex; gap:0.6rem; }
+    .search-input { flex:1; padding:0.65rem 1rem; border:1.5px solid #d9c9bf; border-radius:0.7rem; font-family:'Jost',sans-serif; font-size:0.9rem; color:var(--ink); outline:none; background:var(--cream); transition:border-color 0.2s; }
+    .search-input:focus { border-color:var(--gold); }
+    .search-btn { padding:0.65rem 1.2rem; background:linear-gradient(135deg,var(--rose),#a85840); color:white; border:none; border-radius:0.7rem; font-family:'Jost',sans-serif; font-size:0.88rem; cursor:pointer; font-weight:500; }
+    .search-result { margin-top:1rem; animation:fadeUp 0.2s ease; }
+    .result-card { background:linear-gradient(135deg,#fff9f4,#fffaf7); border:1.5px solid var(--rose-light); border-radius:1rem; padding:1.1rem 1.3rem; }
+    .result-your-group { display:flex; align-items:center; gap:0.7rem; margin-bottom:0.8rem; padding-bottom:0.8rem; border-bottom:1px dashed #f0e4dc; }
+    .result-num { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--rose),#a85840); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; flex-shrink:0; }
+    .result-group-name { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--ink); }
+    .result-group-members { font-size:0.78rem; color:var(--ink-light); margin-top:0.15rem; }
+    .result-status { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.73rem; font-weight:600; padding:0.18rem 0.6rem; border-radius:2rem; margin-top:0.3rem; }
+    .status-done { background:var(--green-light); color:var(--green); }
+    .status-current { background:#fef3e2; color:#c47c2a; }
+    .status-pending { background:#f5f5f5; color:var(--ink-light); }
+    .result-neighbors { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-top:0.4rem; }
+    .neighbor-card { background:white; border-radius:0.7rem; padding:0.7rem 0.9rem; border:1px solid #f0e4dc; }
+    .neighbor-label { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-light); margin-bottom:0.3rem; }
+    .neighbor-name { font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-weight:600; color:var(--ink); }
+    .neighbor-members { font-size:0.72rem; color:var(--ink-light); }
+    .no-result { text-align:center; padding:1.5rem; color:var(--ink-light); font-style:italic; font-size:0.88rem; }
+
+    /* ── Group list ── */
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--ink); margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; }
+    .groups-list { display:flex; flex-direction:column; gap:0.7rem; }
+    .group-card { background:white; border-radius:1rem; border:1.5px solid #f0e4dc; overflow:hidden; transition:box-shadow 0.15s; }
+    .group-card:hover { box-shadow:0 4px 16px rgba(42,31,18,0.07); }
+    .group-card.is-done { border-color:#c8e6c9; opacity:0.75; }
+    .group-card.is-current { border-color:var(--gold); box-shadow:0 0 0 3px rgba(184,151,90,0.12); }
+    .group-header { display:flex; align-items:center; gap:0.9rem; padding:0.85rem 1.1rem; }
+    .group-number { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.88rem; flex-shrink:0; color:white; }
+    .group-info { flex:1; min-width:0; }
+    .group-name { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:600; color:var(--ink); }
+    .group-count { font-size:0.72rem; color:var(--ink-light); margin-top:0.1rem; }
+    .group-actions { display:flex; gap:0.4rem; align-items:center; }
+    .group-members { padding:0 1.1rem 0.85rem; display:flex; flex-wrap:wrap; gap:0.35rem; }
+    .member-chip { background:var(--parchment); color:var(--ink-mid); border-radius:2rem; padding:0.2rem 0.65rem; font-size:0.75rem; border:1px solid #e8ddd0; }
+    .member-chip.highlight { background:#fef3e2; border-color:#f0c060; color:#7a5a00; font-weight:600; }
+
+    /* ── Admin panel ── */
+    .admin-toolbar { display:flex; gap:0.6rem; margin-bottom:1.2rem; flex-wrap:wrap; align-items:center; }
+    .drag-handle { cursor:grab; color:var(--ink-light); font-size:1rem; padding:0 4px; user-select:none; }
+    .drag-handle:active { cursor:grabbing; }
+    .group-card.drag-over { border-color:var(--rose); background:#fff8f5; }
+    .group-card.dragging-card { opacity:0.4; }
+
+    /* ── Status buttons ── */
+    .status-btn { padding:0.28rem 0.65rem; border-radius:2rem; border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:0.7rem; font-weight:600; transition:all 0.15s; }
+    .status-btn.done { background:var(--green-light); color:var(--green); }
+    .status-btn.current { background:#fef3e2; color:#c47c2a; }
+    .status-btn.pending { background:#f5f5f5; color:var(--ink-light); }
+
+    /* ── Modal ── */
+    .overlay { position:fixed; inset:0; background:rgba(42,31,18,0.55); backdrop-filter:blur(4px); z-index:500; display:none; align-items:center; justify-content:center; padding:1rem; }
+    .overlay.open { display:flex; }
+    .modal { background:var(--cream); border-radius:1.3rem; padding:1.8rem; width:100%; max-width:460px; max-height:88vh; overflow-y:auto; box-shadow:0 24px 64px rgba(42,31,18,0.25); animation:fadeUp 0.2s ease; }
+    .modal h2 { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:var(--ink); margin-bottom:1.2rem; }
+    .field { margin-bottom:0.9rem; }
+    .field label { display:block; font-size:0.72rem; font-weight:700; color:var(--ink-light); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.3rem; }
+    .field input, .field textarea { width:100%; padding:0.6rem 0.8rem; border:1.5px solid #d9c9bf; border-radius:0.6rem; font-family:'Jost',sans-serif; font-size:0.88rem; color:var(--ink); background:white; outline:none; }
+    .field input:focus, .field textarea:focus { border-color:var(--gold); }
+    .field textarea { height:90px; resize:vertical; }
+    .field-hint { font-size:0.7rem; color:var(--ink-light); margin-top:0.3rem; font-style:italic; }
+    .modal-actions { display:flex; gap:0.7rem; justify-content:flex-end; margin-top:1.2rem; }
+    .btn-primary { padding:0.6rem 1.3rem; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:white; border:none; border-radius:0.65rem; font-family:'Jost',sans-serif; font-size:0.88rem; cursor:pointer; font-weight:500; }
+    .btn-secondary { padding:0.6rem 1.1rem; background:transparent; color:var(--ink-mid); border:1.5px solid #d9c9bf; border-radius:0.65rem; font-family:'Jost',sans-serif; font-size:0.88rem; cursor:pointer; }
+    .btn-danger { padding:0.6rem 1.1rem; background:transparent; color:#c0392b; border:1.5px solid #f5b7b1; border-radius:0.65rem; font-family:'Jost',sans-serif; font-size:0.88rem; cursor:pointer; }
+
+    /* ── Toast ── */
+    .toast { position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%); background:#2a1f12; color:#faf6f0; padding:0.5rem 1.3rem; border-radius:2rem; font-size:0.8rem; z-index:9000; animation:fadeUp 0.2s ease; pointer-events:none; }
+
+    /* ── Empty state ── */
+    .empty { text-align:center; padding:3rem 1rem; color:var(--ink-light); }
+    .empty-icon { font-size:2.5rem; margin-bottom:0.8rem; }
+    .empty-text { font-family:'Cormorant Garamond',serif; font-size:1.1rem; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-monogram">📷</div>
+    <div class="login-title">Groupes Photos</div>
+    <div class="login-sub">15 juillet 2026</div>
+
+    <!-- Big guest button -->
+    <button class="login-guest-btn" onclick="enterAsGuest()">Voir les groupes 📋</button>
+    <div class="login-guest-sub">Accès libre · aucun mot de passe</div>
+
+    <!-- Divider -->
+    <div class="login-divider"><span>Accès organisateurs</span></div>
+
+    <!-- Pro toggle -->
+    <button class="pro-toggle" id="pro-toggle" onclick="togglePro()">🔐 Connexion Wedding Planner / Admin</button>
+
+    <!-- Pro panel (hidden by default) -->
+    <div class="pro-panel" id="pro-panel">
+      <div class="pro-tabs">
+        <button class="pro-tab active" id="tab-wp" onclick="setProRole('weddingPlanner')">💼 Wedding Planner</button>
+        <button class="pro-tab" id="tab-admin" onclick="setProRole('admin')">🔐 Admin</button>
+      </div>
+      <input class="login-input" id="pwd-input" type="password" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')tryLogin()"/>
+      <p class="login-err" id="login-err">Mot de passe incorrect</p>
+      <button class="login-btn" onclick="tryLogin()">Accéder</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="header">
+    <div class="header-left">
+      <div class="header-title">Groupes Photos</div>
+      <div class="header-sub">Mariage · 15 juillet 2026</div>
+    </div>
+    <div id="header-badge" class="header-badge"></div>
+    <div id="header-actions"></div>
+    <button class="header-btn btn-ghost" onclick="logout()">↩ Quitter</button>
+  </div>
+
+  <!-- Guest view -->
+  <div id="view-guest">
+    <!-- Search my group -->
+    <div class="search-section">
+      <div class="search-title">Trouvez votre groupe 🔍</div>
+      <div class="search-input-wrap">
+        <input class="search-input" id="search-input" type="text" placeholder="Tapez votre prénom…" oninput="onSearch()" onkeydown="if(event.key==='Enter')onSearch()"/>
+      </div>
+      <div id="search-result"></div>
+    </div>
+
+    <!-- Full list -->
+    <div class="section-title">
+      <span>Ordre des groupes</span>
+      <span id="guest-count-badge" style="font-size:0.78rem;font-weight:400;color:var(--ink-light)"></span>
+    </div>
+    <div class="groups-list" id="guest-groups-list"></div>
+  </div>
+
+  <!-- Admin / WP view -->
+  <div id="view-admin">
+    <!-- WP: tabs between list and live progress -->
+    <div id="wp-tabs-wrap" style="display:none">
+      <div class="view-tabs">
+        <button class="view-tab active" onclick="switchWPTab('list')">📋 Liste</button>
+        <button class="view-tab" onclick="switchWPTab('live')">🟢 Suivi en direct</button>
+      </div>
+    </div>
+
+    <!-- Live progress (WP) -->
+    <div id="live-section" style="display:none">
+      <div class="progress-section">
+        <div class="progress-header">
+          <div class="progress-title">Avancement des photos</div>
+          <div class="progress-count" id="live-count"></div>
+        </div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="live-bar"></div></div>
+        <div class="progress-chips" id="live-chips"></div>
+      </div>
+      <div class="groups-list" id="live-groups-list"></div>
+    </div>
+
+    <!-- Admin toolbar -->
+    <div id="admin-toolbar" class="admin-toolbar" style="display:none">
+      <div class="section-title" style="margin-bottom:0;flex:1">Groupes photos</div>
+      <button class="header-btn btn-gold" onclick="openAddGroup()">+ Nouveau groupe</button>
+    </div>
+
+    <!-- Groups list (admin / WP list tab) -->
+    <div class="groups-list" id="admin-groups-list"></div>
+    <div id="admin-empty" class="empty" style="display:none">
+      <div class="empty-icon">📷</div>
+      <div class="empty-text">Aucun groupe pour l'instant</div>
+      <div style="margin-top:0.8rem"><button class="btn-primary" onclick="openAddGroup()">+ Créer le premier groupe</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════ */
+const ADMIN_PWD = "280623";
+const WP_PWD    = "150726";
+const LS_KEY    = "wedding-photos-v1";
+
+/* Roles: guest | weddingPlanner | admin */
+let role = null;
+let proRole = 'weddingPlanner'; // currently selected pro tab
+
+function togglePro() {
+  const panel = document.getElementById('pro-panel');
+  const btn = document.getElementById('pro-toggle');
+  const isOpen = panel.classList.contains('open');
+  panel.classList.toggle('open', !isOpen);
+  btn.style.color = isOpen ? 'rgba(212,184,122,0.4)' : 'rgba(212,184,122,0.7)';
+  if (!isOpen) document.getElementById('pwd-input').focus();
+}
+
+function setProRole(r) {
+  proRole = r;
+  document.getElementById('tab-wp').classList.toggle('active', r === 'weddingPlanner');
+  document.getElementById('tab-admin').classList.toggle('active', r === 'admin');
+  document.getElementById('pwd-input').value = '';
+  document.getElementById('login-err').style.display = 'none';
+}
+
+let groups = []; // [{id, name, members:[], status:'pending'|'current'|'done', color}]
+
+const COLORS = ["#c4755a","#5b9ec9","#3a9d5d","#9b59b6","#e6a020","#d45c9b","#b8975a","#2c7873","#e74c3c","#1abc9c","#f39c12","#8e44ad"];
+
+function colorFor(i) { return COLORS[i % COLORS.length]; }
+
+function load() {
+  try {
+    const s = localStorage.getItem(LS_KEY);
+    if (s) groups = JSON.parse(s);
+  } catch(e) { groups = []; }
+}
+
+function save() {
+  localStorage.setItem(LS_KEY, JSON.stringify(groups));
+}
+
+/* ═══════════════════════════════════════════════════════
+   AUTH
+═══════════════════════════════════════════════════════ */
+function tryLogin() {
+  const pwd = document.getElementById('pwd-input').value;
+  const inp = document.getElementById('pwd-input');
+  const expected = proRole === 'admin' ? ADMIN_PWD : WP_PWD;
+  if (pwd === expected) { role = proRole; startApp(); }
+  else {
+    inp.classList.add('err');
+    document.getElementById('login-err').style.display = 'block';
+    setTimeout(() => inp.classList.remove('err'), 500);
+    inp.value = '';
+  }
+}
+
+function enterAsGuest() {
+  role = 'guest';
+  startApp();
+}
+
+function logout() {
+  role = null;
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('pwd-input').value = '';
+  document.getElementById('login-err').style.display = 'none';
+  document.getElementById('pro-panel').classList.remove('open');
+}
+
+/* ═══════════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════════ */
+function startApp() {
+  load();
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').classList.add('visible');
+
+  // Badge
+  const badges = { guest:'👁 Invité', weddingPlanner:'💼 Wedding Planner', admin:'🔐 Admin' };
+  document.getElementById('header-badge').textContent = badges[role];
+
+  // Header actions
+  const ha = document.getElementById('header-actions');
+  ha.innerHTML = '';
+  if (role === 'admin') {
+    ha.innerHTML = `<button class="header-btn btn-gold" onclick="openAddGroup()" style="margin-right:0.4rem">+ Groupe</button>`;
+  }
+
+  // Show correct view
+  if (role === 'guest') {
+    document.getElementById('view-guest').classList.add('active');
+    document.getElementById('view-admin').classList.remove('active');
+    renderGuestView();
+  } else {
+    document.getElementById('view-guest').classList.remove('active');
+    document.getElementById('view-admin').classList.add('active');
+    if (role === 'weddingPlanner') {
+      document.getElementById('wp-tabs-wrap').style.display = 'none';
+      document.getElementById('admin-toolbar').style.display = 'none';
+      // WP lands directly on live view
+      document.getElementById('live-section').style.display = 'block';
+      document.getElementById('admin-groups-list').style.display = 'none';
+      document.getElementById('admin-empty').style.display = 'none';
+      renderLive();
+    } else {
+      document.getElementById('wp-tabs-wrap').style.display = 'none';
+      document.getElementById('admin-toolbar').style.display = 'flex';
+      document.getElementById('live-section').style.display = 'none';
+      renderAdminView();
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   GUEST VIEW
+═══════════════════════════════════════════════════════ */
+function renderGuestView() {
+  const badge = document.getElementById('guest-count-badge');
+  badge.textContent = groups.length + ' groupe' + (groups.length > 1 ? 's' : '');
+
+  const list = document.getElementById('guest-groups-list');
+  if (groups.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">📷</div><div class="empty-text">Les groupes seront bientôt disponibles</div></div>';
+    return;
+  }
+  list.innerHTML = groups.map((g, i) => renderGroupCard(g, i, 'guest')).join('');
+}
+
+function renderGroupCard(g, i, viewMode) {
+  const statusClass = g.status === 'done' ? 'is-done' : g.status === 'current' ? 'is-current' : '';
+  const statusLabel = g.status === 'done' ? '✓ Passé' : g.status === 'current' ? '▶ En cours' : `${i + 1}ème`;
+  const statusStyle = g.status === 'done'
+    ? 'background:var(--green-light);color:var(--green)'
+    : g.status === 'current'
+    ? 'background:#fef3e2;color:#c47c2a'
+    : 'background:#f5f5f5;color:var(--ink-light)';
+
+  const membersHtml = g.members.length
+    ? g.members.map(m => `<span class="member-chip">${m}</span>`).join('')
+    : '<span style="font-size:0.75rem;color:var(--ink-light);font-style:italic">Aucun membre</span>';
+
+  let actionsHtml = '';
+  if (viewMode === 'admin') {
+    actionsHtml = `
+      <span class="drag-handle" draggable="true" ondragstart="dragStart(event,'${g.id}')" ondragend="dragEnd(event)" title="Réordonner">⠿</span>
+      <button class="status-btn ${g.status}" onclick="cycleStatus('${g.id}')">${statusLabel}</button>
+      <button onclick="openEditGroup('${g.id}')" style="background:none;border:none;cursor:pointer;color:var(--ink-light);font-size:0.85rem;padding:3px">✏️</button>
+      <button onclick="deleteGroup('${g.id}')" style="background:none;border:none;cursor:pointer;color:#d4917a;font-size:0.85rem;padding:3px">🗑</button>`;
+  } else if (viewMode === 'wp') {
+    const wpLabel = g.status === 'done' ? '✓ Passé' : '○ Pas encore';
+    const wpCls = g.status === 'done' ? 'done' : 'pending';
+    actionsHtml = `<button class="status-btn ${wpCls}" onclick="toggleDone('${g.id}')" style="font-size:0.78rem;padding:0.3rem 0.8rem">${wpLabel}</button>`;
+  } else {
+    actionsHtml = `<span class="status-btn ${g.status}" style="cursor:default">${statusLabel}</span>`;
+  }
+
+  return `
+    <div class="group-card ${statusClass}" id="gcard-${g.id}"
+      ondragover="dragOver(event,'${g.id}')" ondragleave="dragLeave(event,'${g.id}')" ondrop="drop(event,'${g.id}')">
+      <div class="group-header">
+        <div class="group-number" style="background:${g.color||colorFor(i)}">${i + 1}</div>
+        <div class="group-info">
+          <div class="group-name">${g.name}</div>
+          <div class="group-count">${g.members.length} personne${g.members.length > 1 ? 's' : ''}</div>
+        </div>
+        <div class="group-actions">${actionsHtml}</div>
+      </div>
+      <div class="group-members">${membersHtml}</div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEARCH
+═══════════════════════════════════════════════════════ */
+function onSearch() {
+  const query = document.getElementById('search-input').value.trim().toLowerCase();
+  const result = document.getElementById('search-result');
+  if (!query) { result.innerHTML = ''; return; }
+
+  // Find matching group(s)
+  const matches = groups.filter(g =>
+    g.members.some(m => m.toLowerCase().includes(query))
+  );
+
+  if (matches.length === 0) {
+    result.innerHTML = `<div class="no-result">Aucun résultat pour "<strong>${query}</strong>"</div>`;
+    return;
+  }
+
+  result.innerHTML = matches.map(g => {
+    const idx = groups.indexOf(g);
+    const prev = idx > 0 ? groups[idx - 1] : null;
+    const next = idx < groups.length - 1 ? groups[idx + 1] : null;
+    const statusLabel = g.status === 'done' ? '✓ Déjà passé' : g.status === 'current' ? '▶ En cours maintenant !' : '⏳ En attente';
+    const statusCls = g.status === 'done' ? 'status-done' : g.status === 'current' ? 'status-current' : 'status-pending';
+
+    const highlightedMembers = g.members.map(m =>
+      m.toLowerCase().includes(query)
+        ? `<span class="member-chip highlight">⭐ ${m}</span>`
+        : `<span class="member-chip">${m}</span>`
+    ).join('');
+
+    return `
+      <div class="search-result">
+        <div class="result-card">
+          <div class="result-your-group">
+            <div class="result-num" style="background:${g.color||colorFor(idx)}">${idx + 1}</div>
+            <div>
+              <div class="result-group-name">${g.name}</div>
+              <div class="result-group-members">${g.members.join(' · ')}</div>
+              <div class="result-status ${statusCls}">${statusLabel}</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:${prev||next?'0.8rem':'0'}">${highlightedMembers}</div>
+          ${prev || next ? `
+          <div class="result-neighbors">
+            ${prev ? `
+            <div class="neighbor-card">
+              <div class="neighbor-label">⬅ Groupe avant</div>
+              <div class="neighbor-name">${prev.name}</div>
+              <div class="neighbor-members">${prev.members.slice(0,3).join(', ')}${prev.members.length>3?'…':''}</div>
+            </div>` : '<div></div>'}
+            ${next ? `
+            <div class="neighbor-card">
+              <div class="neighbor-label">Groupe après ➡</div>
+              <div class="neighbor-name">${next.name}</div>
+              <div class="neighbor-members">${next.members.slice(0,3).join(', ')}${next.members.length>3?'…':''}</div>
+            </div>` : '<div></div>'}
+          </div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN VIEW
+═══════════════════════════════════════════════════════ */
+let wpTab = 'list';
+
+function switchWPTab(tab) {
+  wpTab = tab;
+  document.querySelectorAll('.view-tab').forEach((el, i) => {
+    el.classList.toggle('active', (i===0&&tab==='list')||(i===1&&tab==='live'));
+  });
+  document.getElementById('live-section').style.display = tab === 'live' ? 'block' : 'none';
+  document.getElementById('admin-groups-list').style.display = tab === 'list' ? 'flex' : 'none';
+  document.getElementById('admin-groups-list').style.flexDirection = 'column';
+  document.getElementById('admin-groups-list').style.gap = '0.7rem';
+  if (tab === 'live') renderLive();
+}
+
+function renderLive() {
+  const done = groups.filter(g => g.status === 'done').length;
+  const current = groups.find(g => g.status === 'current');
+  const total = groups.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('live-count').textContent = `${done} / ${total} groupes passés`;
+  document.getElementById('live-bar').style.width = pct + '%';
+
+  const chips = document.getElementById('live-chips');
+  chips.innerHTML = groups.map((g, i) => {
+    const cls = g.status === 'done' ? 'done' : g.status === 'current' ? 'current' : 'pending';
+    const label = g.status === 'done' ? '✓' : g.status === 'current' ? '▶' : `${i+1}`;
+    return `<span class="prog-chip ${cls}">${label} ${g.name}</span>`;
+  }).join('');
+
+  const liveList = document.getElementById('live-groups-list');
+  liveList.innerHTML = groups.map((g, i) => renderGroupCard(g, i, 'wp')).join('');
+}
+
+function renderAdminView() {
+  const list = document.getElementById('admin-groups-list');
+  const empty = document.getElementById('admin-empty');
+
+  if (role === 'weddingPlanner') {
+    // Show list tab by default
+    list.style.display = 'flex';
+    list.style.flexDirection = 'column';
+    list.style.gap = '0.7rem';
+    document.getElementById('live-section').style.display = 'none';
+    list.innerHTML = groups.length
+      ? groups.map((g, i) => renderGroupCard(g, i, 'wp')).join('')
+      : '<div class="empty"><div class="empty-icon">📷</div><div class="empty-text">Aucun groupe pour l\'instant</div></div>';
+    return;
+  }
+
+  // Admin
+  if (groups.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    list.innerHTML = groups.map((g, i) => renderGroupCard(g, i, 'admin')).join('');
+    list.style.display = 'flex';
+    list.style.flexDirection = 'column';
+    list.style.gap = '0.7rem';
+  }
+}
+
+function renderAll() {
+  if (role === 'guest') {
+    renderGuestView();
+    onSearch();
+  } else if (role === 'weddingPlanner') {
+    renderLive();
+  } else {
+    renderAdminView();
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   STATUS CYCLE
+═══════════════════════════════════════════════════════ */
+function toggleDone(id) {
+  const g = groups.find(g => g.id === id);
+  if (!g) return;
+  g.status = g.status === 'done' ? 'pending' : 'done';
+  save();
+  renderAll();
+}
+
+function cycleStatus(id) {
+  const g = groups.find(g => g.id === id);
+  if (!g) return;
+  const cycle = { pending:'current', current:'done', done:'pending' };
+  g.status = cycle[g.status];
+  save();
+  renderAll();
+}
+
+/* ═══════════════════════════════════════════════════════
+   DRAG & DROP (reorder)
+═══════════════════════════════════════════════════════ */
+let dragId = null;
+
+function dragStart(e, id) {
+  dragId = id;
+  e.dataTransfer.effectAllowed = 'move';
+  setTimeout(() => { const el = document.getElementById('gcard-' + id); if(el) el.classList.add('dragging-card'); }, 0);
+}
+
+function dragEnd(e) {
+  document.querySelectorAll('.group-card').forEach(el => { el.classList.remove('dragging-card'); el.classList.remove('drag-over'); });
+  dragId = null;
+}
+
+function dragOver(e, id) {
+  e.preventDefault();
+  if (id === dragId) return;
+  document.querySelectorAll('.group-card').forEach(el => el.classList.remove('drag-over'));
+  const el = document.getElementById('gcard-' + id);
+  if (el) el.classList.add('drag-over');
+}
+
+function dragLeave(e, id) {
+  const el = document.getElementById('gcard-' + id);
+  if (el) el.classList.remove('drag-over');
+}
+
+function drop(e, targetId) {
+  e.preventDefault();
+  if (!dragId || dragId === targetId) return;
+  const fromIdx = groups.findIndex(g => g.id === dragId);
+  const toIdx   = groups.findIndex(g => g.id === targetId);
+  if (fromIdx < 0 || toIdx < 0) return;
+  const [moved] = groups.splice(fromIdx, 1);
+  groups.splice(toIdx, 0, moved);
+  save();
+  renderAdminView();
+  dragId = null;
+}
+
+/* ═══════════════════════════════════════════════════════
+   MODAL — Add / Edit group
+═══════════════════════════════════════════════════════ */
+function openAddGroup() {
+  const colorIdx = groups.length;
+  document.getElementById('modal-content').innerHTML = `
+    <h2>Nouveau groupe</h2>
+    <div class="field">
+      <label>Nom du groupe *</label>
+      <input id="m-name" placeholder="Ex: Famille proche, Témoins…" autofocus/>
+    </div>
+    <div class="field">
+      <label>Membres (un par ligne)</label>
+      <textarea id="m-members" placeholder="Sophie&#10;Antoine&#10;Michèle"></textarea>
+      <div class="field-hint">Tapez chaque prénom sur une ligne séparée</div>
+    </div>
+    <div class="field">
+      <label>Couleur</label>
+      <input type="color" id="m-color" value="${colorFor(colorIdx)}" style="height:38px;padding:2px;width:60px"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+      <button class="btn-primary" onclick="confirmAdd()">Créer</button>
+    </div>`;
+  openModal();
+}
+
+function confirmAdd() {
+  const name = document.getElementById('m-name').value.trim();
+  if (!name) return;
+  const raw = document.getElementById('m-members').value;
+  const members = raw.split('\n').map(s => s.trim()).filter(Boolean);
+  const color = document.getElementById('m-color').value;
+  groups.push({ id: 'g' + Date.now(), name, members, status: 'pending', color });
+  save(); renderAll(); closeModal();
+}
+
+function openEditGroup(id) {
+  const g = groups.find(g => g.id === id);
+  if (!g) return;
+  document.getElementById('modal-content').innerHTML = `
+    <h2>Modifier le groupe</h2>
+    <div class="field">
+      <label>Nom du groupe *</label>
+      <input id="m-name" value="${g.name}"/>
+    </div>
+    <div class="field">
+      <label>Membres (un par ligne)</label>
+      <textarea id="m-members">${g.members.join('\n')}</textarea>
+      <div class="field-hint">Un prénom par ligne</div>
+    </div>
+    <div class="field">
+      <label>Couleur</label>
+      <input type="color" id="m-color" value="${g.color||'#c4755a'}" style="height:38px;padding:2px;width:60px"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-danger" onclick="deleteGroup('${id}')">Supprimer</button>
+      <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+      <button class="btn-primary" onclick="confirmEdit('${id}')">Enregistrer</button>
+    </div>`;
+  openModal();
+}
+
+function confirmEdit(id) {
+  const g = groups.find(g => g.id === id);
+  if (!g) return;
+  g.name = document.getElementById('m-name').value.trim() || g.name;
+  const raw = document.getElementById('m-members').value;
+  g.members = raw.split('\n').map(s => s.trim()).filter(Boolean);
+  g.color = document.getElementById('m-color').value;
+  save(); renderAll(); closeModal();
+}
+
+function deleteGroup(id) {
+  if (!confirm('Supprimer ce groupe ?')) return;
+  groups = groups.filter(g => g.id !== id);
+  save(); renderAll(); closeModal();
+}
+
+function openModal() { document.getElementById('overlay').classList.add('open'); }
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+</script>
+</body>
+</html>
